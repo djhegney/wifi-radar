@@ -1,5 +1,9 @@
+import sys
+
 import pygame
 
+
+from wifi_radar.scanner import scan
 from wifi_radar.fake import fake_scan
 from wifi_radar.geometry import angle_for, signal_to_radius, to_screen
 from wifi_radar.models import Network
@@ -79,7 +83,8 @@ def main() -> None:
     font = pygame.font.Font(None, 22)
     clock = pygame.time.Clock()
 
-    networks = fake_scan()
+    get_networks = scan if "--live" in sys.argv else fake_scan
+    networks = get_networks()
     since_scan = 0.0
     sweep = 0.0
     running = True
@@ -95,7 +100,7 @@ def main() -> None:
         sweep = (sweep + SWEEP_SPEED * seconds) % 360
         since_scan += seconds
         if since_scan >= SCAN_EVERY:
-            networks = fake_scan()
+            networks = get_networks()
             since_scan = 0.0
 
         draw(screen, font, networks, sweep)

@@ -1,3 +1,5 @@
+import subprocess
+
 from wifi_radar.models import Network
 
 
@@ -24,3 +26,14 @@ def parse_networks(text: str) -> list[Network]:
             networks.append(Network(ssid, bssid, signal, security))
 
     return networks
+
+
+def scan() -> list[Network]:
+    """Ask Windows which networks are nearby."""
+    result = subprocess.run(
+        ["netsh", "wlan", "show", "networks", "mode=bssid"],
+        capture_output=True,
+        text=True,
+        errors="replace",
+    )
+    return parse_networks(result.stdout)

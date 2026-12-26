@@ -1,5 +1,7 @@
 # Wi-Fi radar
 
+![Radar showing made-up networks](radar.png)
+
 Shows nearby Wi-Fi networks as blips on an animated radar screen. Stronger signals sit closer to the centre.
 
 Status: early development. It runs on made-up networks for now.
@@ -27,7 +29,7 @@ Press Esc to quit.
 ## Roadmap
 
 - [x] Animated radar with fake networks
-- [ ] Place blips by signal strength
+- [x] Place blips by signal strength
 - [ ] Read real networks on Windows
 
 The sample scan in this repo is invented.

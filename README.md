@@ -8,6 +8,12 @@ Status: early development. It runs on made-up networks for now.
 
 ## Setup
 
+To show the real networks around you (Windows only):
+
+```powershell
+python -m wifi_radar.app --live
+```
+
 Needs Python 3.10 or later.
 
 ```powershell
@@ -30,6 +36,6 @@ Press Esc to quit.
 
 - [x] Animated radar with fake networks
 - [x] Place blips by signal strength
-- [ ] Read real networks on Windows
+- [x] Read real networks on Windows
 
 The sample scan in this repo is invented.

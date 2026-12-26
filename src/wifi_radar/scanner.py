@@ -13,7 +13,7 @@ def parse_networks(text: str) -> list[Network]:
         value = value.strip()
 
         if key.startswith("SSID"):
-            ssid = value
+            ssid = value or "Hidden"
 
         if key == "Authentication":
             security = value
